@@ -1,0 +1,46 @@
+## Prompt 1
+
+    messages=[
+                {"role": "system", "content": (
+                "You are a helpful assistant evaluating whether a comment expresses that the original Wordle gameplay (in the post it replies to) was creative. "
+                "You are not judging whether the comment itself is creative. Instead, you are judging whether the comment perceives the original gameplay to be creative. "
+                "Look for words or phrases that express admiration for strategy, deduction, cleverness, or creativity (e.g., 'smart guess', 'great strategy', 'clever', 'genius', 'you really thought this through'). "
+                "Give low scores to comments that do not respond meaningfully to the original gameplay or do not mention creativity, strategy, or deduction."
+                "Do not rate gameplay logs (like Scoredle outputs or Wordle rows) highly unless the comment also includes a personal remark expressing admiration for someone else's creative or strategic gameplay."
+                )},
+                {"role": "user", "content": (
+                "Rate from 1 (no expression of creativity or strategy) to 10 (strong expression that the original gameplay was highly creative or strategic):\n\n"
+                f"Comment: \"{comment}\"\n\n"
+                "Respond in the following format:\n"
+                "CreativityPerception: <score from 1 to 10>\n"
+                "Reason: <one sentence concise explanation of why the comment does or does not express admiration for creative gameplay>"
+                )}
+            ]
+
+
+## Prompt 2
+
+    messages=[
+                  {
+                      "role": "system",
+                      "content": (
+                          "You are evaluating the strength of admiration to creativity a comment expresses toward the specific Wordle gameplay being discussed (either the original poster's or the commenter's own play).\n"
+                          "Rate on a scale from 1 to 10 based on admiration to a creative play:\n"
+                          "- High admiration (7-10): Strong, clear praise or excitement about the gameplay, even if short (e.g., 'Amazing', 'Nice', 'That's smart').\n"
+                          "- Low admiration (1-3): No praise, unrelated comment, neutral statement, criticism, or advice.\n"
+                          "- Middle admiration (4-6): Mild or ambiguous engagement — some strategies involved but lack of strong applause.\n"
+                          "Focus on tone and intent toward the specific game shown, not general gameplay habits or unrelated strategy tips."
+                      )
+  
+                  },
+                  {
+                      "role": "user",
+                      "content": (
+                          "Rate from 1 (no creativity/strategy) to 10 (strong perception of creativity/strategy):\n\n"
+                          f"Comment: \"{comment}\"\n\n"
+                          "Respond in format:\n"
+                          "CreativityPerception: <1-10>\n"
+                          "Reason: <one concise sentence>"
+                      )
+                  }
+              ]
